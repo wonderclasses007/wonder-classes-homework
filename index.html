@@ -2,952 +2,1084 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta http-equiv="Pragma" content="no-cache">
-<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Wonder Classes | Homework Video Studio</title>
-<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<title>Wonder Classes - Homework Studio</title>
 
 <style>
-:root{
---navy:#102d50;
---teal:#0796a8;
---gold:#c18a25;
---ink:#173b54
+
+* {
+    box-sizing: border-box;
 }
-*{box-sizing:border-box}
-body{
-margin:0;
-background:#edf2f6;
-color:var(--ink);
-font-family:Arial,sans-serif
+
+body {
+    margin: 0;
+    padding: 15px;
+    background: #edf2f4;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #17344f;
 }
-header{
-background:#fff;
-color:#173b54;
-padding:12px 18px;
-display:flex;
-align-items:center;
-gap:14px;
-border-bottom:3px solid #102d50;
-box-shadow:0 3px 12px #173b5410
+
+.container {
+    max-width: 950px;
+    margin: auto;
 }
-header .brandmark{
-width:58px;
-height:58px;
-flex:0 0 58px;
-border:3px solid #102d50;
-border-radius:50%;
-display:grid;
-place-items:center;
-color:#8B0000;
-font-size:30px;
-font-weight:900;
-background:#fff
+
+h1.app-title {
+    text-align: center;
+    color: #123451;
+    margin-bottom: 5px;
 }
-header b{
-font-size:19px;
-font-weight:900;
-letter-spacing:1.1px;
-color:#8B0000
+
+.subtitle {
+    text-align: center;
+    color: #71818b;
+    margin-bottom: 25px;
 }
-header small{
-display:block;
-color:#173b54;
-margin-top:4px
+
+.editor {
+    background: white;
+    padding: 22px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,.08);
+    margin-bottom: 25px;
 }
-main{
-max-width:1450px;
-margin:18px auto;
-padding:0 14px;
-display:grid;
-grid-template-columns:minmax(290px,390px) minmax(0,1fr);
-gap:18px;
-align-items:start
+
+.editor h2 {
+    color: #123451;
+    border-bottom: 2px solid #d7e1e4;
+    padding-bottom: 10px;
 }
-.panel{
-background:white;
-border:1px solid #e0e8ee;
-border-radius:15px;
-padding:17px;
-box-shadow:0 8px 25px #173b5410
+
+label {
+    display: block;
+    font-weight: bold;
+    font-size: 13px;
+    margin: 13px 0 6px;
+    color: #465b68;
 }
-h2{
-font-size:18px;
-color:var(--navy);
-margin:0 0 6px
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccd8dd;
+    border-radius: 7px;
+    font-size: 15px;
+    outline: none;
+    background: white;
 }
-.hint{
-font-size:12px;
-line-height:1.45;
-color:#637989;
-margin:0 0 13px
+
+input:focus, select:focus, textarea:focus {
+    border-color: #168b9b;
 }
-label{
-display:block;
-font-size:11px;
-font-weight:700;
-letter-spacing:.35px;
-color:#52697a;
-margin:11px 0 5px
+
+textarea {
+    min-height: 95px;
+    resize: vertical;
 }
-input,select,textarea{
-width:100%;
-border:1px solid #cbd8e1;
-border-radius:9px;
-padding:10px;
-background:#fbfdff;
-color:#173b54;
-font:14px Arial
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
 }
-textarea{
-resize:vertical;
-min-height:70px;
-line-height:1.4
+
+button {
+    padding: 13px 18px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    margin: 8px 4px;
 }
-button{
-border:0;
-border-radius:9px;
-padding:11px 12px;
-font-weight:700;
-cursor:pointer
+
+.primary {
+    background: #123451;
+    color: white;
 }
-.primary{background:var(--navy);color:white}
-.teal{background:#e5f3f4;color:#087987}
-.gold{background:#f5eedf;color:#8d651b}
-.red{background:#fce9e9;color:#a51f26}
-.row{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:9px
+
+.secondary {
+    background: #168b9b;
+    color: white;
 }
-.upload{
-background:#f2f8fa;
-border:1px dashed #8ab8c0;
-border-radius:10px;
-padding:10px
+
+.gold {
+    background: #c99b39;
+    color: white;
 }
-.upload input{
-font-size:12px;
-padding:7px;
-background:white
+
+.buttons {
+    text-align: center;
+    margin: 20px 0;
 }
-.buttons{
-display:flex;
-gap:8px;
-margin-top:11px
+
+/* REPORT DESIGN */
+
+#report {
+    background: #f7faf9;
+    width: 100%;
+    max-width: 850px;
+    margin: auto;
+    padding-bottom: 18px;
+    border-radius: 15px;
+    overflow: hidden;
+    border: 1px solid #d7e1e1;
 }
-.buttons button{flex:1}
-.voicebox{
-background:#f5f8fb;
-border-radius:10px;
-padding:10px;
-margin-top:12px
+
+.report-header {
+    background: linear-gradient(120deg,#092e50,#08708b);
+    color: white;
+    text-align: center;
+    padding: 25px 10px 12px;
+    border-bottom: 7px solid #c99b39;
 }
-.voicebox p{
-font-size:11px;
-color:#637989;
-line-height:1.4;
-margin:6px 0
+
+.logo-book {
+    font-size: 37px;
+    margin-bottom: -8px;
 }
-#msg{
-font-size:12px;
-line-height:1.4;
-color:#527080;
-margin-top:10px
+
+.logo-name {
+    font-family: Georgia, serif;
+    font-size: clamp(38px, 8vw, 65px);
+    font-weight: bold;
+    color: #e6b44e;
+    letter-spacing: 1px;
+    text-shadow: 2px 3px 3px #162a38;
 }
-.previewHead{
-display:flex;
-justify-content:space-between;
-align-items:center;
-margin-bottom:10px
+
+.logo-classes {
+    font-size: 24px;
+    letter-spacing: 10px;
+    color: #dce8ec;
+    margin-left: 10px;
 }
-.previewHead span{
-font-size:11px;
-color:#718694
+
+.report-heading {
+    text-align: center;
+    padding: 17px 5px;
 }
-.stage{
-background:#e4edf1;
-border-radius:12px;
-padding:10px;
-overflow:auto
+
+.report-heading h2 {
+    font-size: 22px;
+    margin: 3px;
 }
-canvas{
-width:min(100%,650px);
-height:auto;
-display:block;
-margin:auto;
-background:white
+
+.report-heading p {
+    color: #829095;
+    font-size: 12px;
+    font-weight: bold;
 }
-@media(max-width:850px){
-main{grid-template-columns:1fr}
-canvas{width:min(100%,560px)}
+
+.student-info {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr 1.4fr;
+    background: white;
+    margin: 12px 5%;
+    border: 1px solid #d6e0e2;
+    border-radius: 15px;
+    overflow: hidden;
 }
+
+.info-box {
+    padding: 15px 10px;
+    text-align: center;
+    border-right: 1px solid #ddd;
+    min-width: 0;
+}
+
+.info-box:last-child {
+    border-right: none;
+}
+
+.info-label {
+    display: block;
+    font-size: 11px;
+    font-weight: bold;
+    color: #849195;
+    text-align: left;
+}
+
+.info-value {
+    display: block;
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 25px;
+    overflow-wrap: anywhere;
+}
+
+.student-red {
+    color: #ff1717;
+    font-size: 22px;
+}
+
+.status-box {
+    background: white;
+    margin: 20px 5%;
+    border: 1px solid #d6e0e2;
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    min-height: 145px;
+}
+
+.status-box h3 {
+    text-align: left;
+    margin-top: 0;
+    font-size: 18px;
+}
+
+.status-icon {
+    font-size: 55px;
+    color: #1c9c65;
+    line-height: 1;
+}
+
+.status-text {
+    color: #159b62;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.status-pending {
+    color: #d28b20;
+}
+
+.learning-box {
+    margin: 20px 5%;
+    background: white;
+    border: 1px solid #d6e0e2;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.learning-title {
+    background: #102f50;
+    color: white;
+    text-align: center;
+    padding: 14px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.learning-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.learning-section {
+    padding: 22px;
+    min-height: 250px;
+}
+
+.learning-section:first-child {
+    border-right: 2px solid #e0e7e7;
+}
+
+.section-label {
+    background: #e2f3f0;
+    color: #078493;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.task-label {
+    background: #f4efdc;
+    color: #a37a2b;
+}
+
+.learning-content {
+    padding: 12px 8px;
+    color: #394e5b;
+    font-size: 14px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.learning-footer {
+    text-align: center;
+    padding: 12px;
+    border-top: 1px solid #ddd;
+    color: #8b9999;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.performance {
+    margin: 20px 5%;
+    border: 1px solid #d6e0e2;
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.performance-title {
+    background: #e3f2f0;
+    text-align: center;
+    padding: 11px;
+    font-weight: bold;
+}
+
+.performance-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    text-align: center;
+}
+
+.performance-item {
+    padding: 17px 5px;
+}
+
+.performance-item small {
+    display: block;
+    color: #60747b;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.performance-item strong {
+    color: #078b9a;
+    font-size: 14px;
+}
+
+.report-footer {
+    text-align: center;
+    padding: 0 10px;
+}
+
+.report-footer h3 {
+    margin-bottom: 5px;
+    font-size: 15px;
+}
+
+.report-footer p {
+    font-size: 10px;
+    color: #849092;
+    font-weight: bold;
+}
+
+/* MOBILE */
+
+@media(max-width:600px) {
+
+    body {
+        padding: 7px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .student-info {
+        grid-template-columns: 1fr 1.5fr;
+    }
+
+    .info-box {
+        border-bottom: 1px solid #ddd;
+    }
+
+    .learning-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .learning-section:first-child {
+        border-right: none;
+        border-bottom: 2px solid #e0e7e7;
+    }
+
+    .performance-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .info-value {
+        font-size: 15px;
+    }
+
+    .student-red {
+        font-size: 18px;
+    }
+
+    .logo-classes {
+        font-size: 17px;
+        letter-spacing: 7px;
+    }
+
+    .report-heading h2 {
+        font-size: 17px;
+    }
+}
+
+/* PRINT */
+
+@media print {
+
+    body {
+        padding: 0;
+        background: white;
+    }
+
+    .editor,
+    .app-title,
+    .subtitle,
+    .buttons {
+        display: none !important;
+    }
+
+    #report {
+        max-width: 100%;
+        width: 100%;
+        border: none;
+        border-radius: 0;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    @page {
+        size: A4 portrait;
+        margin: 8mm;
+    }
+
+}
+
 </style>
 </head>
 
 <body>
 
-<header>
-<div class="brandmark">W</div>
+<div class="container">
+
+<h1 class="app-title">WONDER CLASSES</h1>
+
+<p class="subtitle">Personalised Homework Report Studio</p>
+
+
+<!-- INPUT PANEL -->
+
+<div class="editor">
+
+<h2>Student Information</h2>
+
+<div class="grid">
+
 <div>
-<b>HOMEWORK VIDEO STUDIO</b>
-<small>Learning... Simplified. · Education · Confidence · Character</small>
-</div>
-</header>
-
-<main>
-
-<section class="panel">
-
-<h2>Homework video controls</h2>
-<p class="hint">
-Enter the information below. The original 1080 × 1350 Wonder Classes artwork is loaded from your template video.
-</p>
-
-<div class="upload">
-<label style="margin-top:0">UPLOAD STUDENT EXCEL FILE</label>
-<input id="excel" type="file" accept=".xlsx,.xls,.csv">
-<div id="excelMsg" class="hint" style="margin:6px 0 0">
-Use columns: Student Name and Class. The spreadsheet is read locally in your browser.
-</div>
+<label>Student Name</label>
+<input id="studentName" placeholder="Enter student name">
 </div>
 
-<label>STUDENT NAME</label>
-<select id="student">
-<option value="">Upload Excel to load students</option>
+<div>
+<label>Class</label>
+<select id="studentClass">
+<option value="">Select Class</option>
+<option>Class 5</option>
+<option>Class 6</option>
+<option>Class 7</option>
+<option>Class 8</option>
+<option>Class 9</option>
+<option>Class 10</option>
+<option>I.Com</option>
+<option>B.Com</option>
+</select>
+</div>
+
+<div>
+<label>Date</label>
+<input type="date" id="date">
+</div>
+
+<div>
+<label>Subject</label>
+<select id="subject" onchange="loadSubject()">
+
+<option value="">Select Subject</option>
+
+<optgroup label="Academic Subjects">
+<option>Mathematics</option>
+<option>Science</option>
+<option>English</option>
+<option>Social Studies</option>
+<option>Hindi</option>
+<option>Computer</option>
+<option>Physics</option>
+<option>Chemistry</option>
+<option>Biology</option>
+<option>Accountancy</option>
+<option>Business Studies</option>
+<option>Economics</option>
+<option>Commerce</option>
+</optgroup>
+
+<optgroup label="Communication & Development">
+<option>Spoken English</option>
+<option>Personality Development</option>
+<option>Public Speaking</option>
+<option>Presentation Skills</option>
+</optgroup>
+
+<optgroup label="Activities & Practical Learning">
+<option>Extra Curricular Activities</option>
+<option>Session</option>
+<option>Field Work</option>
+</optgroup>
+
+</select>
+</div>
+
+</div>
+
+
+<label>Subject Category (Automatic)</label>
+<input id="category" readonly placeholder="Automatically generated">
+
+<label>Learning Area (Automatic)</label>
+<input id="learningArea" readonly placeholder="Automatically generated">
+
+
+<h2>Previous Homework Status</h2>
+
+<select id="homeworkStatus">
+<option value="COMPLETED">Completed</option>
+<option value="PENDING">Pending</option>
+<option value="PARTIAL">Partially Completed</option>
+<option value="NOT ASSIGNED">Not Assigned</option>
 </select>
 
-<div class="row">
+
+<h2>Today's Learning & Homework</h2>
+
+<label>Topic Covered Today</label>
+<textarea id="topics" placeholder="Topics covered in today's class..."></textarea>
+
+<label>Today's Task / Homework</label>
+<textarea id="tasks" placeholder="Write today's homework..."></textarea>
+
+
+<h2>Class Performance</h2>
+
+<div class="grid">
+
 <div>
-<label>DATE</label>
-<input id="date" type="date">
+<label>Understanding</label>
+<select id="understanding">
+<option>Excellent</option>
+<option>Very Good</option>
+<option>Good</option>
+<option>Needs Improvement</option>
+</select>
 </div>
+
 <div>
-<label>CLASS</label>
-<input id="class" readonly placeholder="Auto-filled">
-</div>
-</div>
-
-<label>SUBJECT</label>
-<select id="subject">
-<option value="">Select subject</option>
-<option>MATHEMATICS</option>
-<option>SCIENCE</option>
-<option>ENGLISH</option>
-<option>SOCIAL SCIENCE</option>
-<option>EVS</option>
-<option>PDP</option>
-<option>SESSION</option>
-<option>EXTRA CURRICULAR ACTIVITIES</option>
-<option>EXTRA CURRICULAR</option>
-<option>GD</option>
-<option>FIELD WORK</option>
-<option>OTHER</option>
+<label>Participation</label>
+<select id="participation">
+<option>Excellent</option>
+<option>Very Good</option>
+<option>Good</option>
+<option>Needs Improvement</option>
 </select>
+</div>
 
-<input id="otherSubject" type="text"
-placeholder="Enter subject name"
-style="display:none;margin-top:8px">
-
-<label>PREVIOUS HOMEWORK STATUS</label>
-<select id="status">
-<option value="completed">Completed — Green tick</option>
-<option value="partial">Partially completed — Yellow signal</option>
-<option value="not">Not completed — Red cross</option>
+<div>
+<label>Accuracy</label>
+<select id="accuracy">
+<option>Excellent</option>
+<option>Very Good</option>
+<option>Good</option>
+<option>Needs Improvement</option>
 </select>
+</div>
 
-<label>TOPIC COVERED TODAY:</label>
-<textarea id="topics" placeholder="Write topics covered. Press Enter for a new line."></textarea>
+<div>
+<label>Classwork</label>
+<select id="classwork">
+<option>Excellent</option>
+<option>Very Good</option>
+<option>Good</option>
+<option>Needs Improvement</option>
+</select>
+</div>
 
-<label>TODAY'S TASK</label>
-<textarea id="task" placeholder="Write today's task. Press Enter for a new line."></textarea>
+</div>
 
-<label>CLASS PERFORMANCE</label>
-<textarea id="performance">Understanding: Excellent
-Participation: Good
-Accuracy: Excellent
-Classwork: Good</textarea>
+</div>
 
-<div class="voicebox">
-<b style="font-size:13px;color:#102d50">VOICE INPUT / MIC</b>
+
+<!-- BUTTONS -->
+
+<div class="buttons">
+
+<button class="primary" onclick="updateReport()">
+UPDATE REPORT
+</button>
+
+<button class="secondary" onclick="window.print()">
+DOWNLOAD / PRINT PDF
+</button>
+
+<button class="gold" onclick="resetForm()">
+NEW REPORT
+</button>
+
+</div>
+
+
+<!-- REPORT TEMPLATE -->
+
+<div id="report">
+
+<div class="report-header">
+
+<div class="logo-book">♕ 📖</div>
+
+<div class="logo-name">
+WONDER
+</div>
+
+<div class="logo-classes">
+CLASSES
+</div>
+
+</div>
+
+
+<div class="report-heading">
+
+<h2>PERSONALISED HOMEWORK REPORT</h2>
+
+<p>LEARNING PROGRESS · DAILY PRACTICE · BETTER RESULTS</p>
+
+</div>
+
+
+<div class="student-info">
+
+<div class="info-box">
+<span class="info-label">DATE</span>
+<span class="info-value" id="rDate">Date</span>
+</div>
+
+<div class="info-box">
+<span class="info-label">STUDENT NAME</span>
+<span class="info-value student-red" id="rName">Student Name</span>
+</div>
+
+<div class="info-box">
+<span class="info-label">CLASS</span>
+<span class="info-value" id="rClass">Class</span>
+</div>
+
+<div class="info-box">
+<span class="info-label">SUBJECT</span>
+<span class="info-value" id="rSubject">Subject</span>
+</div>
+
+</div>
+
+
+<div class="status-box">
+
+<h3>PREVIOUS HOMEWORK STATUS</h3>
+
+<div class="status-icon" id="statusIcon">✓</div>
+
+<div class="status-text" id="rStatus">COMPLETED</div>
+
+</div>
+
+
+<div class="learning-box">
+
+<div class="learning-title">
+TODAY'S LEARNING & HOMEWORK
+</div>
+
+<div class="learning-grid">
+
+<div class="learning-section">
+
+<div class="section-label">
+01 &nbsp; TOPIC COVERED TODAY:
+</div>
+
+<div class="learning-content" id="rTopics">
+Your topics will appear here.
+</div>
+
+</div>
+
+
+<div class="learning-section">
+
+<div class="section-label task-label">
+02 &nbsp; TODAY'S TASK:
+</div>
+
+<div class="learning-content" id="rTasks">
+Today's tasks will appear here.
+</div>
+
+</div>
+
+</div>
+
+<div class="learning-footer">
+LEARN · PRACTISE · IMPROVE
+</div>
+
+</div>
+
+
+<div class="performance">
+
+<div class="performance-title">
+CLASS PERFORMANCE
+</div>
+
+<div class="performance-grid">
+
+<div class="performance-item">
+<small>Understanding</small>
+<strong id="rUnderstanding">Excellent</strong>
+</div>
+
+<div class="performance-item">
+<small>Participation</small>
+<strong id="rParticipation">Good</strong>
+</div>
+
+<div class="performance-item">
+<small>Accuracy</small>
+<strong id="rAccuracy">Excellent</strong>
+</div>
+
+<div class="performance-item">
+<small>Classwork</small>
+<strong id="rClasswork">Good</strong>
+</div>
+
+</div>
+
+</div>
+
+
+<div class="report-footer">
+
+<h3>WONDER CLASSES</h3>
+
 <p>
-Choose where your speech should be typed, then tap Start microphone. Speak naturally; tap Stop when finished.
+BUILDING KNOWLEDGE. DEVELOPING CONFIDENCE.
 </p>
 
-<label>DICTATION GOES INTO</label>
-<select id="voiceTarget">
-<option value="topics">Topics Covered Today</option>
-<option value="task">Today's Task</option>
-<option value="performance">Class Performance</option>
-</select>
-
-<div class="buttons">
-<button class="primary" id="mic">🎙 START MICROPHONE</button>
-<button class="red" id="micStop" disabled>STOP</button>
 </div>
 
-<p id="voiceMsg">Microphone is off.</p>
 </div>
 
-<div class="buttons">
-<button class="primary" id="update">UPDATE PREVIEW</button>
-<button class="teal" id="animate">▶ PLAY ANIMATION</button>
 </div>
 
-<div class="buttons">
-<button class="gold" id="export">GENERATE VIDEO</button>
-</div>
-
-<div id="msg">
-Video export uses your browser's supported recording format. If MP4 recording is unavailable, this page will download WebM.
-</div>
-
-</section>
-
-<section class="panel">
-
-<div class="previewHead">
-<h2>Filled template preview</h2>
-<span>Portrait · 1080 × 1350</span>
-</div>
-
-<div class="stage">
-<canvas id="art" width="1080" height="1350"></canvas>
-</div>
-
-</section>
-</main>
 
 <script>
 
-const $=id=>document.getElementById(id);
-const canvas=$('art');
-const ctx=canvas.getContext('2d');
-
-const bgVideo=document.createElement('video');
-
-bgVideo.src='https://raw.githubusercontent.com/wonderclasses007/wonder-classes-ai-assistant/main/template.mp4';
-bgVideo.muted=true;
-bgVideo.loop=true;
-bgVideo.playsInline=true;
-bgVideo.preload='auto';
-bgVideo.setAttribute('webkit-playsinline','');
-bgVideo.style.display='none';
-
-document.body.appendChild(bgVideo);
-
-let roster=[];
-let running=false;
-let raf=null;
-let recognition=null;
-
-const subject=$('subject');
-const status=$('status');
-
-function dateFmt(v){
-if(!v)return '';
-let [y,m,d]=v.split('-');
-return `${d} ${new Date(+y,+m-1,+d).toLocaleString('en',{month:'short'}).toUpperCase()} ${y}`;
-}
-
-function textFit(txt,x,y,maxW,size,color='#173b54',font='bold Arial'){
-txt=String(txt||'');
-ctx.save();
-ctx.font=`${size}px ${font}`;
-
-while(ctx.measureText(txt).width>maxW&&size>12){
-size--;
-ctx.font=`${size}px ${font}`;
-}
-
-ctx.fillStyle=color;
-ctx.textAlign='center';
-ctx.textBaseline='middle';
-ctx.fillText(txt,x,y);
-ctx.restore();
-}
-
-function paragraph(txt,x,y,w,lineH,size=19,maxLines=5){
-ctx.save();
-ctx.font=`${size}px Arial`;
-ctx.fillStyle='#164258';
-ctx.textAlign='left';
-ctx.textBaseline='top';
-
-let yy=y;
-let lines=0;
-
-for(const para of String(txt||'').split('\n')){
-let line='';
-
-for(const word of para.split(/\s+/)){
-let test=line?line+' '+word:word;
-
-if(ctx.measureText(test).width>w&&line){
-if(lines++>=maxLines)break;
-ctx.fillText(line,x,yy);
-yy+=lineH;
-line=word;
-}else{
-line=test;
-}
-}
-
-if(line&&lines<maxLines){
-ctx.fillText(line,x,yy);
-yy+=lineH;
-lines++;
-}
-}
-
-ctx.restore();
-}
-
-function render(t=0){
-
-if(bgVideo.readyState<2||!bgVideo.videoWidth)return;
-
-ctx.clearRect(0,0,1080,1350);
-ctx.drawImage(bgVideo,0,0,1080,1350);
-
-const name=$('student').selectedIndex>0
-?$('student').selectedOptions[0].text:'';
-
-textFit(dateFmt($('date').value),165,455,220,21);
-textFit(name,432,455,250,21,'#ff0000','bold Arial');
-textFit($('class').value,700,455,180,21);
-
-textFit(
-subject.value==='OTHER'
-?($('otherSubject').value.trim()||'OTHER')
-:subject.value,
-930,455,185,21
-);
-
-const mode=status.value;
-const cx=815;
-const cy=650;
-const pulse=1+0.045*Math.sin(t*5);
-
-ctx.save();
-ctx.translate(cx,cy);
-ctx.scale(pulse,pulse);
-
-if(mode==='completed'){
-
-ctx.strokeStyle='#159b55';
-ctx.lineWidth=14;
-ctx.lineCap='round';
-ctx.lineJoin='round';
-
-ctx.beginPath();
-ctx.moveTo(-43,0);
-ctx.lineTo(-12,30);
-ctx.lineTo(53,-39);
-ctx.stroke();
-
-}else if(mode==='partial'){
-
-ctx.fillStyle='#f2c51b';
-ctx.beginPath();
-ctx.arc(0,0,35,0,Math.PI*2);
-ctx.fill();
-
-ctx.fillStyle='#fff';
-ctx.beginPath();
-ctx.arc(0,0,13,0,Math.PI*2);
-ctx.fill();
-
-}else{
-
-ctx.strokeStyle='#d72e35';
-ctx.lineWidth=14;
-ctx.lineCap='round';
-
-ctx.beginPath();
-ctx.moveTo(-31,-31);
-ctx.lineTo(31,31);
-ctx.moveTo(31,-31);
-ctx.lineTo(-31,31);
-ctx.stroke();
-
-}
-
-ctx.restore();
-
-const statusLabel=
-mode==='completed'?'COMPLETED':
-mode==='partial'?'PARTIALLY COMPLETED':
-'NOT COMPLETED';
-
-textFit(
-statusLabel,
-815,699,190,
-mode==='partial'?16:19,
-mode==='completed'?'#176b39':
-mode==='partial'?'#8a6800':'#a51f26'
-);
-
-ctx.save();
-ctx.textAlign='left';
-ctx.textBaseline='middle';
-ctx.font='bold 20px Arial';
-ctx.fillStyle='#087f91';
-
-ctx.fillText('TOPIC COVERED TODAY:',80,930);
-
-paragraph($('topics').value,80,957,500,24,18,4);
-
-ctx.strokeStyle='#8fc5cc';
-ctx.lineWidth=2;
-ctx.beginPath();
-ctx.moveTo(80,1050);
-ctx.lineTo(585,1050);
-ctx.stroke();
-
-ctx.font='bold 20px Arial';
-ctx.fillStyle='#087f91';
-ctx.fillText("TODAY'S TASK:",80,1080);
-
-ctx.restore();
-
-paragraph($('task').value,80,1107,500,24,18,5);
-
-const lines=$('performance').value.split('\n').filter(x=>x.trim());
-
-const defaults=[
-'Understanding: Excellent',
-'Participation: Good',
-'Accuracy: Excellent',
-'Classwork: Good'
-];
-
-ctx.save();
-ctx.font='bold 17px Arial';
-ctx.fillStyle='#164258';
-ctx.textBaseline='middle';
-
-for(let i=0;i<4;i++){
-
-let p=(lines[i]||defaults[i]).split(':');
-let left=(p.shift()||'').trim();
-let right=p.join(':').trim();
-let yy=945+i*78;
-
-ctx.textAlign='left';
-ctx.fillText(left,690,yy);
-
-ctx.textAlign='right';
-ctx.fillText(right,1000,yy);
-
-ctx.strokeStyle='#9acbd2';
-ctx.lineWidth=1;
-ctx.beginPath();
-ctx.moveTo(690,yy+26);
-ctx.lineTo(1000,yy+26);
-ctx.stroke();
-
-}
-
-ctx.restore();
-}
-
-function update(){
-render(0);
-}
-
-['date','subject','status','topics','task','performance']
-.forEach(id=>$(id).addEventListener('input',update));
-
-$('subject').addEventListener('change',()=>{
-
-$('otherSubject').style.display=
-$('subject').value==='OTHER'?'block':'none';
-
-if($('subject').value!=='OTHER'){
-$('otherSubject').value='';
-}
-
-update();
-
-});
-
-$('otherSubject').addEventListener('input',update);
-
-$('student').addEventListener('change',()=>{
-
-let s=roster[Number($('student').value)];
-
-$('class').value=s?s.cls:'';
-
-update();
-
-});
-
-$('update').onclick=update;
-
-$('excel').addEventListener('change',async e=>{
-
-let f=e.target.files[0];
-if(!f)return;
-
-try{
-
-let wb=XLSX.read(await f.arrayBuffer(),{type:'array'});
-
-let rows=XLSX.utils.sheet_to_json(
-wb.Sheets[wb.SheetNames[0]],
-{defval:''}
-);
-
-if(!rows.length)throw Error('The first worksheet is empty.');
-
-let keys=Object.keys(rows[0]);
-
-let nk=keys.find(k=>
-['student name','name','student']
-.includes(k.trim().toLowerCase())
-);
-
-let ck=keys.find(k=>
-['class','grade','standard']
-.includes(k.trim().toLowerCase())
-);
-
-if(!nk||!ck){
-throw Error('Excel headings must include Student Name and Class.');
-}
-
-roster=rows
-.filter(r=>String(r[nk]).trim())
-.map(r=>({
-name:String(r[nk]).trim(),
-cls:String(r[ck]).trim()
-}));
-
-$('student').innerHTML=
-'<option value="">Select a student</option>'+
-roster.map((s,i)=>
-`<option value="${i}">${s.name.replace(/[&<>"]/g,'')}</option>`
-).join('');
-
-$('excelMsg').textContent=
-`Loaded ${roster.length} student records from ${f.name}.`;
-
-}catch(err){
-
-$('excelMsg').textContent='Upload error: '+err.message;
-
-}
-
-});
-
-$('date').value=new Date().toISOString().slice(0,10);
-
-bgVideo.addEventListener('loadeddata',()=>{
-bgVideo.currentTime=0;
-update();
-});
-
-bgVideo.addEventListener('error',()=>{
-$('msg').textContent=
-'The template video could not be loaded. Check that template.mp4 is public in your GitHub repository.';
-});
-
-bgVideo.play().then(()=>{
-bgVideo.pause();
-bgVideo.currentTime=0;
-update();
-}).catch(()=>{
-setTimeout(update,500);
-});
-
-$('animate').onclick=()=>{
-
-if(running){
-
-cancelAnimationFrame(raf);
-running=false;
-bgVideo.pause();
-
-$('animate').textContent='▶ PLAY ANIMATION';
-
-render(0);
-return;
-
-}
-
-bgVideo.currentTime=0;
-
-bgVideo.play().catch(()=>{
-$('msg').textContent='Tap Play Animation again and allow media playback.';
-});
-
-running=true;
-
-$('animate').textContent='■ STOP ANIMATION';
-
-let start=performance.now();
-
-function loop(now){
-
-if(!running)return;
-
-render((now-start)/1000);
-
-raf=requestAnimationFrame(loop);
-
-}
-
-raf=requestAnimationFrame(loop);
-
-};
-
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-
-function handleVoice(text){
-
-let low=text.toLowerCase().trim();
-
-const subj=[
-'mathematics',
-'science',
-'social science',
-'evs',
-'pdp',
-'session',
-'extra curricular activities',
-'extra curricular',
-'field work',
-'gd'
-].find(s=>
-low.includes('subject '+s)||low==='select '+s
-);
-
-if(subj){
-
-subject.value=subj.toUpperCase();
-
-update();
-
-$('voiceMsg').textContent=
-'Voice command: subject set to '+subj.toUpperCase();
-
-return;
-
-}
-
-if(low.includes('status completed')||low.includes('homework completed')){
-
-status.value='completed';
-update();
-return;
-
-}
-
-if(low.includes('status partially completed')||low.includes('partially completed')){
-
-status.value='partial';
-update();
-return;
-
-}
-
-if(low.includes('status not completed')||low.includes('homework not done')){
-
-status.value='not';
-update();
-return;
-
-}
-
-const target=$($('voiceTarget').value);
-
-target.value+=(target.value?'\n':'')+text;
-
-update();
-
-}
-
-$('mic').onclick=()=>{
-
-if(!SR){
-
-$('voiceMsg').textContent=
-'Speech recognition is not supported in this browser. Open this site in Chrome.';
-
-return;
-
-}
-
-try{
-
-recognition=new SR();
-
-recognition.lang='en-IN';
-recognition.continuous=true;
-recognition.interimResults=false;
-
-recognition.onresult=e=>{
-
-for(let i=e.resultIndex;i<e.results.length;i++){
-
-if(e.results[i].isFinal){
-handleVoice(e.results[i][0].transcript);
-}
-
+// SUBJECT DATABASE
+
+const subjects = {
+
+"Mathematics": {
+category: "Academic Mathematics",
+area: "Numerical Skills & Problem Solving",
+topics: "Mathematical concepts, formulas and problem-solving exercises.",
+tasks: "Practise the questions discussed in class and complete the assigned exercises."
+},
+
+"Science": {
+category: "Academic Science",
+area: "Scientific Concepts & Applications",
+topics: "Scientific concepts, observations and practical applications.",
+tasks: "Revise today's concepts and complete the assigned textbook questions."
+},
+
+"English": {
+category: "Language & Literature",
+area: "Grammar, Vocabulary & Communication",
+topics: "Grammar, vocabulary, reading comprehension and language skills.",
+tasks: "Complete the assigned grammar exercises and practise reading."
+},
+
+"Social Studies": {
+category: "Social Sciences",
+area: "History, Geography & Civics",
+topics: "Important historical, geographical and social concepts.",
+tasks: "Revise the discussed topics and prepare written answers."
+},
+
+"Hindi": {
+category: "Language",
+area: "Grammar, Reading & Writing",
+topics: "Hindi grammar, vocabulary and comprehension.",
+tasks: "Complete the assigned writing and grammar exercises."
+},
+
+"Computer": {
+category: "Computer Education",
+area: "Digital Literacy & Computing",
+topics: "Computer fundamentals and digital concepts.",
+tasks: "Revise today's lesson and complete the practical exercises."
+},
+
+"Physics": {
+category: "Science",
+area: "Physical Concepts & Applications",
+topics: "Physical principles, laws and numerical problems.",
+tasks: "Practise numerical questions and revise important formulas."
+},
+
+"Chemistry": {
+category: "Science",
+area: "Chemical Concepts & Reactions",
+topics: "Chemical concepts, equations and reactions.",
+tasks: "Revise chemical equations and complete the assigned questions."
+},
+
+"Biology": {
+category: "Science",
+area: "Life Sciences",
+topics: "Biological concepts, structures and life processes.",
+tasks: "Revise diagrams and complete the assigned questions."
+},
+
+"Accountancy": {
+category: "Commerce",
+area: "Accounting Principles & Applications",
+topics: "Accounting concepts, journal entries and financial records.",
+tasks: "Practise accounting problems and complete the assigned entries."
+},
+
+"Business Studies": {
+category: "Commerce",
+area: "Business Management & Organisation",
+topics: "Business concepts, management principles and organisation.",
+tasks: "Prepare notes and answer the assigned questions."
+},
+
+"Economics": {
+category: "Commerce",
+area: "Economic Concepts & Analysis",
+topics: "Economic concepts, principles and practical applications.",
+tasks: "Revise the concepts and complete the assigned exercises."
+},
+
+"Commerce": {
+category: "Commerce Education",
+area: "Business & Commercial Knowledge",
+topics: "Commercial concepts and business-related topics.",
+tasks: "Revise today's lesson and complete the assigned questions."
+},
+
+"Spoken English": {
+category: "Communication Skills",
+area: "Speaking, Fluency & Vocabulary",
+topics: "Speaking practice, vocabulary building and sentence formation.",
+tasks: "Practise speaking in English and prepare five new sentences."
+},
+
+"Personality Development": {
+category: "Life Skills & Personal Development",
+area: "Confidence, Behaviour & Leadership",
+topics: "Confidence building, body language and personality development.",
+tasks: "Practise positive communication and complete the assigned activity."
+},
+
+"Public Speaking": {
+category: "Communication Skills",
+area: "Speech Delivery & Stage Confidence",
+topics: "Speech preparation, voice modulation and public speaking.",
+tasks: "Prepare a short speech and practise its delivery."
+},
+
+"Presentation Skills": {
+category: "Professional Skills",
+area: "Presentation & Communication",
+topics: "Presentation structure, communication and audience engagement.",
+tasks: "Prepare a short presentation on the assigned topic."
+},
+
+"Extra Curricular Activities": {
+category: "Co-curricular Education",
+area: "Creativity, Teamwork & Participation",
+topics: "Creative activities, teamwork and experiential learning.",
+tasks: "Complete the assigned creative activity."
+},
+
+"Session": {
+category: "Interactive Learning",
+area: "Discussion & Knowledge Development",
+topics: "Interactive discussion, knowledge sharing and learning activities.",
+tasks: "Revise the key points discussed during the session."
+},
+
+"Field Work": {
+category: "Experiential Learning",
+area: "Practical Observation & Research",
+topics: "Practical observations, field activities and information gathering.",
+tasks: "Prepare a short report based on today's field activity."
 }
 
 };
 
-recognition.onerror=e=>{
-$('voiceMsg').textContent='Microphone: '+e.error;
-};
 
-recognition.onend=()=>{
+// AUTOMATIC SUBJECT SELECTION
 
-$('mic').disabled=false;
-$('micStop').disabled=true;
-$('voiceMsg').textContent='Microphone stopped.';
+function loadSubject() {
 
-};
+    let subject = document.getElementById("subject").value;
 
-recognition.start();
+    if (!subject || !subjects[subject]) return;
 
-$('mic').disabled=true;
-$('micStop').disabled=false;
-$('voiceMsg').textContent='Listening… speak now.';
+    let data = subjects[subject];
 
-}catch(e){
+    document.getElementById("category").value = data.category;
 
-$('voiceMsg').textContent=
-'Could not start microphone. Check browser permission.';
+    document.getElementById("learningArea").value = data.area;
+
+    document.getElementById("topics").value = data.topics;
+
+    document.getElementById("tasks").value = data.tasks;
+
+    updateReport();
 
 }
 
-};
 
-$('micStop').onclick=()=>{
-if(recognition)recognition.stop();
-};
+// UPDATE REPORT
 
-async function makeVideo(){
+function updateReport() {
 
-update();
+    const get = id => document.getElementById(id).value;
 
-const canMP4=MediaRecorder.isTypeSupported('video/mp4;codecs=avc1');
+    document.getElementById("rName").innerText =
+        get("studentName") || "Student Name";
 
-const type=canMP4
-?'video/mp4;codecs=avc1'
-:(MediaRecorder.isTypeSupported('video/webm;codecs=vp9')
-?'video/webm;codecs=vp9'
-:'video/webm');
+    document.getElementById("rClass").innerText =
+        get("studentClass") || "Class";
 
-if(!canvas.captureStream||!window.MediaRecorder){
+    document.getElementById("rSubject").innerText =
+        get("subject") || "Subject";
 
-$('msg').textContent=
-'This browser cannot record canvas video. Please use current Google Chrome.';
+    document.getElementById("rDate").innerText =
+        get("date") || "Date";
 
-return;
+    document.getElementById("rTopics").innerText =
+        get("topics") || "Your topics will appear here.";
 
-}
+    document.getElementById("rTasks").innerText =
+        get("tasks") || "Today's tasks will appear here.";
 
-if(running){
+    document.getElementById("rStatus").innerText =
+        get("homeworkStatus");
 
-cancelAnimationFrame(raf);
-running=false;
+    const status = get("homeworkStatus");
 
-}
+    const icon = document.getElementById("statusIcon");
 
-try{
+    if (status === "COMPLETED") {
+        icon.innerText = "✓";
+        icon.style.color = "#159b62";
+        document.getElementById("rStatus").style.color = "#159b62";
+    }
 
-bgVideo.pause();
-bgVideo.currentTime=0;
+    else if (status === "PENDING") {
+        icon.innerText = "!";
+        icon.style.color = "#d28b20";
+        document.getElementById("rStatus").style.color = "#d28b20";
+    }
 
-await bgVideo.play();
+    else if (status === "PARTIAL") {
+        icon.innerText = "◐";
+        icon.style.color = "#d28b20";
+        document.getElementById("rStatus").style.color = "#d28b20";
+    }
 
-}catch(e){
+    else {
+        icon.innerText = "—";
+        icon.style.color = "#71818b";
+        document.getElementById("rStatus").style.color = "#71818b";
+    }
 
-$('msg').textContent=
-'Please tap Play Animation once to enable video playback, then generate again.';
+    document.getElementById("rUnderstanding").innerText =
+        get("understanding");
 
-return;
+    document.getElementById("rParticipation").innerText =
+        get("participation");
 
-}
+    document.getElementById("rAccuracy").innerText =
+        get("accuracy");
 
-const stream=canvas.captureStream(30);
-
-const rec=new MediaRecorder(stream,{mimeType:type});
-
-const chunks=[];
-
-rec.ondataavailable=e=>{
-
-if(e.data.size)chunks.push(e.data);
-
-};
-
-rec.onstop=()=>{
-
-let blob=new Blob(chunks,{type});
-
-let url=URL.createObjectURL(blob);
-
-let a=document.createElement('a');
-
-a.href=url;
-
-a.download='Wonder-Classes-Homework.'+
-(type.includes('mp4')?'mp4':'webm');
-
-a.click();
-
-setTimeout(()=>URL.revokeObjectURL(url),10000);
-
-$('msg').textContent=type.includes('mp4')
-?'MP4 video downloaded.'
-:'Video downloaded as WebM because this browser does not provide MP4 recording.';
-
-};
-
-rec.start();
-
-$('msg').textContent=
-'Recording a 6-second animated homework video…';
-
-let start=performance.now();
-
-function frame(now){
-
-let elapsed=(now-start)/1000;
-
-render(elapsed);
-
-if(elapsed<6){
-
-requestAnimationFrame(frame);
-
-}else{
-
-rec.stop();
-
-bgVideo.pause();
-
-stream.getTracks().forEach(t=>t.stop());
+    document.getElementById("rClasswork").innerText =
+        get("classwork");
 
 }
 
+
+// AUTOMATIC DATE
+
+function setDate() {
+
+    const today = new Date();
+
+    const localDate = new Date(
+        today.getTime() - today.getTimezoneOffset() * 60000
+    ).toISOString().split("T")[0];
+
+    document.getElementById("date").value = localDate;
+
 }
 
-requestAnimationFrame(frame);
+
+// RESET FORM
+
+function resetForm() {
+
+    if (!confirm("Start a new student report?")) return;
+
+    document.getElementById("studentName").value = "";
+
+    document.getElementById("studentClass").value = "";
+
+    document.getElementById("subject").value = "";
+
+    document.getElementById("category").value = "";
+
+    document.getElementById("learningArea").value = "";
+
+    document.getElementById("topics").value = "";
+
+    document.getElementById("tasks").value = "";
+
+    document.getElementById("homeworkStatus").value = "COMPLETED";
+
+    document.getElementById("understanding").value = "Excellent";
+
+    document.getElementById("participation").value = "Excellent";
+
+    document.getElementById("accuracy").value = "Excellent";
+
+    document.getElementById("classwork").value = "Excellent";
+
+    setDate();
+
+    updateReport();
 
 }
 
-$('export').onclick=makeVideo;
+
+// INITIALISE
+
+setDate();
+
+updateReport();
 
 </script>
+
 </body>
 </html>
