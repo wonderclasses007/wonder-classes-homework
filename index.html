@@ -8,6 +8,7 @@
 <meta http-equiv="Expires" content="0">
 
 <title>Wonder Classes | Homework Video Studio</title>
+
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
 <style>
@@ -17,13 +18,16 @@
 --gold:#c18a25;
 --ink:#173b54
 }
+
 *{box-sizing:border-box}
+
 body{
 margin:0;
 background:#edf2f6;
 color:var(--ink);
 font-family:Arial,sans-serif
 }
+
 header{
 background:#fff;
 color:#173b54;
@@ -34,6 +38,7 @@ gap:14px;
 border-bottom:3px solid #102d50;
 box-shadow:0 3px 12px #173b5410
 }
+
 header img{
 width:150px;
 max-width:36vw;
@@ -41,17 +46,20 @@ background:#fff;
 border-radius:6px;
 padding:4px
 }
+
 header b{
 font-size:19px;
 font-weight:900;
 letter-spacing:1.1px;
 color:#8B0000
 }
+
 header small{
 display:block;
 color:#173b54;
 margin-top:4px
 }
+
 main{
 max-width:1450px;
 margin:18px auto;
@@ -61,6 +69,7 @@ grid-template-columns:minmax(290px,390px) minmax(0,1fr);
 gap:18px;
 align-items:start
 }
+
 .panel{
 background:white;
 border:1px solid #e0e8ee;
@@ -68,17 +77,20 @@ border-radius:15px;
 padding:17px;
 box-shadow:0 8px 25px #173b5410
 }
+
 h2{
 font-size:18px;
 color:var(--navy);
 margin:0 0 6px
 }
+
 .hint{
 font-size:12px;
 line-height:1.45;
 color:#637989;
 margin:0 0 13px
 }
+
 label{
 display:block;
 font-size:11px;
@@ -87,6 +99,7 @@ letter-spacing:.35px;
 color:#52697a;
 margin:11px 0 5px
 }
+
 input,select,textarea{
 width:100%;
 border:1px solid #cbd8e1;
@@ -96,11 +109,13 @@ background:#fbfdff;
 color:#173b54;
 font:14px Arial
 }
+
 textarea{
 resize:vertical;
 min-height:70px;
 line-height:1.4
 }
+
 button{
 border:0;
 border-radius:9px;
@@ -108,66 +123,79 @@ padding:11px 12px;
 font-weight:700;
 cursor:pointer
 }
+
 .primary{background:var(--navy);color:white}
 .teal{background:#e5f3f4;color:#087987}
 .gold{background:#f5eedf;color:#8d651b}
 .red{background:#fce9e9;color:#a51f26}
+
 .row{
 display:grid;
 grid-template-columns:1fr 1fr;
 gap:9px
 }
+
 .upload{
 background:#f2f8fa;
 border:1px dashed #8ab8c0;
 border-radius:10px;
 padding:10px
 }
+
 .upload input{
 font-size:12px;
 padding:7px;
 background:white
 }
+
 .buttons{
 display:flex;
 gap:8px;
 margin-top:11px
 }
+
 .buttons button{flex:1}
+
 .voicebox{
 background:#f5f8fb;
 border-radius:10px;
 padding:10px;
 margin-top:12px
 }
+
 .voicebox p{
 font-size:11px;
 color:#637989;
 line-height:1.4;
 margin:6px 0
 }
+
 #msg{
 font-size:12px;
 line-height:1.4;
 color:#527080;
 margin-top:10px
 }
+
 .previewHead{
 display:flex;
 justify-content:space-between;
 align-items:center;
 margin-bottom:10px
 }
+
 .previewHead span{
 font-size:11px;
 color:#718694
 }
+
 .stage{
 background:#e4edf1;
 border-radius:12px;
 padding:10px;
 overflow:auto
 }
+
 canvas{
 width:min(100%,650px);
 height:auto;
@@ -175,6 +203,7 @@ display:block;
 margin:auto;
 background:white
 }
+
 @media(max-width:850px){
 main{grid-template-columns:1fr}
 canvas{width:min(100%,560px)}
@@ -185,7 +214,9 @@ canvas{width:min(100%,560px)}
 <body>
 
 <header>
-<img src="logo.png" alt="Wonder Classes">
+<img src="logo.png" alt="Wonder Classes"
+onerror="this.style.display='none'">
+
 <div>
 <b>HOMEWORK VIDEO STUDIO</b>
 <small>Learning... Simplified. · Education · Confidence · Character</small>
@@ -197,35 +228,45 @@ canvas{width:min(100%,560px)}
 <section class="panel">
 
 <h2>Homework video controls</h2>
+
 <p class="hint">
-Enter the information below. The original 1080 × 1350 Wonder Classes artwork is used as the background.
+Enter the information below. Your original Wonder Classes video template is used as the background.
 </p>
 
 <div class="upload">
+
 <label style="margin-top:0">UPLOAD STUDENT EXCEL FILE</label>
+
 <input id="excel" type="file" accept=".xlsx,.xls,.csv">
+
 <div id="excelMsg" class="hint" style="margin:6px 0 0">
-Use columns: Student Name and Class. The spreadsheet is read locally in your browser.
+Use columns: Student Name and Class.
 </div>
+
 </div>
 
 <label>STUDENT NAME</label>
+
 <select id="student">
 <option value="">Upload Excel to load students</option>
 </select>
 
 <div class="row">
+
 <div>
 <label>DATE</label>
 <input id="date" type="date">
 </div>
+
 <div>
 <label>CLASS</label>
 <input id="class" readonly placeholder="Auto-filled">
 </div>
+
 </div>
 
 <label>SUBJECT</label>
+
 <select id="subject">
 <option value="">Select subject</option>
 <option>MATHEMATICS</option>
@@ -240,6 +281,7 @@ Use columns: Student Name and Class. The spreadsheet is read locally in your bro
 </select>
 
 <label>PREVIOUS HOMEWORK STATUS</label>
+
 <select id="status">
 <option value="completed">Completed — Green tick</option>
 <option value="partial">Partially completed — Yellow signal</option>
@@ -247,24 +289,32 @@ Use columns: Student Name and Class. The spreadsheet is read locally in your bro
 </select>
 
 <label>TOPIC COVERED TODAY:</label>
-<textarea id="topics" placeholder="Write topics covered. Press Enter for a new line."></textarea>
+
+<textarea id="topics"
+placeholder="Write topics covered. Press Enter for a new line."></textarea>
 
 <label>TODAY'S TASK</label>
-<textarea id="task" placeholder="Write today's task. Press Enter for a new line."></textarea>
+
+<textarea id="task"
+placeholder="Write today's task. Press Enter for a new line."></textarea>
 
 <label>CLASS PERFORMANCE</label>
+
 <textarea id="performance">Understanding: Excellent
 Participation: Good
 Accuracy: Excellent
 Classwork: Good</textarea>
 
 <div class="voicebox">
+
 <b style="font-size:13px;color:#102d50">VOICE INPUT / MIC</b>
+
 <p>
-Choose where your speech should be typed, then tap Start microphone. Speak naturally; tap Stop when finished. Voice recognition works best in Chrome with microphone permission.
+Choose where your speech should be typed, then tap Start microphone.
 </p>
 
 <label>DICTATION GOES INTO</label>
+
 <select id="voiceTarget">
 <option value="topics">Topics Covered Today</option>
 <option value="task">Today's Task</option>
@@ -277,6 +327,7 @@ Choose where your speech should be typed, then tap Start microphone. Speak natur
 </div>
 
 <p id="voiceMsg">Microphone is off.</p>
+
 </div>
 
 <div class="buttons">
@@ -289,36 +340,51 @@ Choose where your speech should be typed, then tap Start microphone. Speak natur
 </div>
 
 <div id="msg">
-Video export uses your browser's supported recording format. If MP4 recording is unavailable, this page will download WebM, which can be converted to MP4.
+Loading your original Wonder Classes template...
 </div>
 
 </section>
 
 <section class="panel">
+
 <div class="previewHead">
 <h2>Filled template preview</h2>
 <span>Portrait · 1080 × 1350</span>
 </div>
+
 <div class="stage">
 <canvas id="art" width="1080" height="1350"></canvas>
 </div>
+
 </section>
 
 </main>
 
 <script>
+
 const $=id=>document.getElementById(id);
+
 const canvas=$('art');
 const ctx=canvas.getContext('2d');
 
+/* ORIGINAL VIDEO TEMPLATE */
+
 const bgVideo=document.createElement('video');
-bgVideo.src='template.mp4';
+
+bgVideo.crossOrigin='anonymous';
+
+bgVideo.src=
+'https://raw.githubusercontent.com/wonderclasses007/wonder-classes-ai-assistant/main/template.mp4';
+
 bgVideo.muted=true;
 bgVideo.loop=true;
 bgVideo.playsInline=true;
 bgVideo.preload='auto';
+
 bgVideo.setAttribute('webkit-playsinline','');
+
 bgVideo.style.display='none';
+
 document.body.appendChild(bgVideo);
 
 let roster=[];
@@ -330,27 +396,42 @@ const subject=$('subject');
 const status=$('status');
 
 function dateFmt(v){
+
 if(!v)return '';
+
 let [y,m,d]=v.split('-');
-return `${d} ${new Date(+y,+m-1,+d).toLocaleString('en',{month:'short'}).toUpperCase()} ${y}`;
+
+return `${d} ${new Date(+y,+m-1,+d)
+.toLocaleString('en',{month:'short'})
+.toUpperCase()} ${y}`;
+
 }
 
 function textFit(txt,x,y,maxW,size,color='#173b54',font='bold Arial'){
+
 ctx.save();
+
 ctx.font=`${size}px ${font}`;
+
 while(ctx.measureText(txt).width>maxW&&size>12){
 size--;
 ctx.font=`${size}px ${font}`;
 }
+
 ctx.fillStyle=color;
 ctx.textAlign='center';
 ctx.textBaseline='middle';
+
 ctx.fillText(txt,x,y);
+
 ctx.restore();
+
 }
 
 function paragraph(txt,x,y,w,lineH,size=19,maxLines=5){
+
 ctx.save();
+
 ctx.font=`${size}px Arial`;
 ctx.fillStyle='#164258';
 ctx.textAlign='left';
@@ -360,86 +441,123 @@ let yy=y;
 let lines=0;
 
 for(const para of String(txt||'').split('\n')){
+
 let line='';
 
 for(const word of para.split(/\s+/)){
+
 let test=line?line+' '+word:word;
 
 if(ctx.measureText(test).width>w&&line){
-if(lines++>=maxLines)break;
+
+if(lines>=maxLines)break;
+
 ctx.fillText(line,x,yy);
+
 yy+=lineH;
+lines++;
+
 line=word;
+
 }else{
 line=test;
 }
+
 }
 
 if(line&&lines<maxLines){
+
 ctx.fillText(line,x,yy);
 yy+=lineH;
 lines++;
+
 }
+
 }
 
 ctx.restore();
+
 }
+
+/* TEMPLATE PREVIEW */
 
 function render(t=0){
 
 if(bgVideo.readyState<2||!bgVideo.videoWidth)return;
 
 ctx.clearRect(0,0,1080,1350);
+
 ctx.drawImage(bgVideo,0,0,1080,1350);
 
 const name=$('student').selectedIndex>0
 ?$('student').selectedOptions[0].text:'';
 
 textFit(dateFmt($('date').value),165,455,220,21);
+
 textFit(name,432,455,250,21,'#ff0000','bold Arial');
+
 textFit($('class').value,700,455,180,21);
+
 textFit(subject.value,930,455,185,21);
 
+/* HOMEWORK STATUS */
+
 const mode=status.value;
+
 const cx=815;
 const cy=650;
+
 const pulse=1+0.045*Math.sin(t*5);
 
 ctx.save();
+
 ctx.translate(cx,cy);
 ctx.scale(pulse,pulse);
 
 if(mode==='completed'){
+
 ctx.strokeStyle='#159b55';
 ctx.lineWidth=14;
 ctx.lineCap='round';
 ctx.lineJoin='round';
+
 ctx.beginPath();
 ctx.moveTo(-43,0);
 ctx.lineTo(-12,30);
 ctx.lineTo(53,-39);
 ctx.stroke();
 
-}else if(mode==='partial'){
+}
+
+else if(mode==='partial'){
+
 ctx.fillStyle='#f2c51b';
+
 ctx.beginPath();
 ctx.arc(0,0,35,0,Math.PI*2);
 ctx.fill();
+
 ctx.fillStyle='#fff';
+
 ctx.beginPath();
 ctx.arc(0,0,13,0,Math.PI*2);
 ctx.fill();
 
-}else{
+}
+
+else{
+
 ctx.strokeStyle='#d72e35';
 ctx.lineWidth=14;
 ctx.lineCap='round';
+
 ctx.beginPath();
 ctx.moveTo(-31,-31);
 ctx.lineTo(31,31);
 ctx.moveTo(31,-31);
 ctx.lineTo(-31,31);
 ctx.stroke();
+
 }
 
 ctx.restore();
@@ -459,29 +577,49 @@ mode==='completed'?'#176b39':
 mode==='partial'?'#8a6800':'#a51f26'
 );
 
+/* TOPICS COVERED */
+
 ctx.save();
+
 ctx.textAlign='left';
 ctx.textBaseline='middle';
 ctx.font='bold 20px Arial';
 ctx.fillStyle='#087f91';
+
 ctx.fillText('TOPIC COVERED TODAY:',80,930);
+
+ctx.restore();
+
 paragraph($('topics').value,80,957,500,24,18,4);
+
+/* DIVIDER */
+
+ctx.save();
 
 ctx.strokeStyle='#8fc5cc';
 ctx.lineWidth=2;
+
 ctx.beginPath();
 ctx.moveTo(80,1050);
 ctx.lineTo(585,1050);
 ctx.stroke();
 
+ctx.textAlign='left';
+ctx.textBaseline='middle';
 ctx.font='bold 20px Arial';
 ctx.fillStyle='#087f91';
+
 ctx.fillText("TODAY'S TASK:",80,1080);
+
 ctx.restore();
 
 paragraph($('task').value,80,1107,500,24,18,5);
 
-const lines=$('performance').value.split('\n').filter(x=>x.trim());
+/* CLASS PERFORMANCE */
+
+const lines=$('performance').value
+.split('\n')
+.filter(x=>x.trim());
 
 const defaults=[
 'Understanding: Excellent',
@@ -491,6 +629,7 @@ const defaults=[
 ];
 
 ctx.save();
+
 ctx.font='bold 17px Arial';
 ctx.fillStyle='#164258';
 ctx.textBaseline='middle';
@@ -498,8 +637,10 @@ ctx.textBaseline='middle';
 for(let i=0;i<4;i++){
 
 let p=(lines[i]||defaults[i]).split(':');
+
 let left=(p.shift()||'').trim();
 let right=p.join(':').trim();
+
 let yy=945+i*78;
 
 ctx.textAlign='left';
@@ -510,58 +651,75 @@ ctx.fillText(right,1000,yy);
 
 ctx.strokeStyle='#9acbd2';
 ctx.lineWidth=1;
+
 ctx.beginPath();
 ctx.moveTo(690,yy+26);
 ctx.lineTo(1000,yy+26);
 ctx.stroke();
+
 }
 
 ctx.restore();
+
 }
+
+/* UPDATE PREVIEW */
 
 function update(){
 render(0);
 }
 
 ['date','subject','status','topics','task','performance']
-.forEach(id=>$(id).addEventListener('input',update));
-
-$('student').addEventListener('change',()=>{
-let s=roster[Number($('student').value)];
-$('class').value=s?s.cls:'';
-update();
+.forEach(id=>{
+$(id).addEventListener('input',update);
 });
 
-$('update').onclick=update;
+/* STUDENT SELECTION */
+
+$('student').addEventListener('change',()=>{
+
+let s=roster[Number($('student').value)];
+
+$('class').value=s?s.cls:'';
+
+update();
+
+});
+
+/* EXCEL UPLOAD */
 
 $('excel').addEventListener('change',async e=>{
 
 let f=e.target.files[0];
+
 if(!f)return;
 
 try{
 
 let wb=XLSX.read(await f.arrayBuffer(),{type:'array'});
+
 let rows=XLSX.utils.sheet_to_json(
 wb.Sheets[wb.SheetNames[0]],
 {defval:''}
 );
 
-if(!rows.length)throw Error('The first worksheet is empty.');
+if(!rows.length)
+throw Error('The first worksheet is empty.');
 
 let keys=Object.keys(rows[0]);
 
 let nk=keys.find(k=>
-['student name','name','student'].includes(k.trim().toLowerCase())
+['student name','name','student']
+.includes(k.trim().toLowerCase())
 );
 
 let ck=keys.find(k=>
-['class','grade','standard'].includes(k.trim().toLowerCase())
+['class','grade','standard']
+.includes(k.trim().toLowerCase())
 );
 
-if(!nk||!ck){
+if(!nk||!ck)
 throw Error('Excel headings must include Student Name and Class.');
-}
 
 roster=rows
 .filter(r=>String(r[nk]).trim())
@@ -580,165 +738,270 @@ $('excelMsg').textContent=
 `Loaded ${roster.length} student records from ${f.name}.`;
 
 }catch(err){
+
 $('excelMsg').textContent='Upload error: '+err.message;
+
 }
+
 });
+
+/* DATE */
 
 $('date').value=new Date().toISOString().slice(0,10);
 
+/* VIDEO LOADING */
+
 bgVideo.addEventListener('loadeddata',()=>{
+
 bgVideo.currentTime=0;
-update();
+
+render(0);
+
+$('msg').textContent=
+'Original Wonder Classes template loaded successfully.';
+
 });
 
 bgVideo.addEventListener('error',()=>{
+
 $('msg').textContent=
-'The original template video could not be loaded. Check that template.mp4 is uploaded beside index.html.';
+'VIDEO ERROR: The template could not be loaded. Check that template.mp4 exists in the GitHub repository wonder-classes-ai-assistant.';
+
 });
 
-bgVideo.addEventListener('seeked',update);
+bgVideo.addEventListener('seeked',()=>render(0));
 
-bgVideo.play().then(()=>{
-bgVideo.pause();
-bgVideo.currentTime=0;
-update();
-}).catch(()=>{
-setTimeout(update,500);
-});
+bgVideo.load();
+
+$('update').onclick=update;
+
+/* ANIMATION */
 
 $('animate').onclick=()=>{
 
 if(running){
+
 cancelAnimationFrame(raf);
+
 running=false;
+
 bgVideo.pause();
+
 $('animate').textContent='▶ PLAY ANIMATION';
+
 render(0);
+
 return;
+
 }
 
 bgVideo.currentTime=0;
 
 bgVideo.play().catch(()=>{
+
 $('msg').textContent=
-'Tap Play Animation again and allow media playback in your browser.';
+'Allow video playback in your browser and try again.';
+
 });
 
 running=true;
+
 $('animate').textContent='■ STOP ANIMATION';
 
 let start=performance.now();
 
 function loop(now){
+
 if(!running)return;
+
 render((now-start)/1000);
+
 raf=requestAnimationFrame(loop);
+
 }
 
 raf=requestAnimationFrame(loop);
+
 };
 
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+/* VOICE INPUT */
+
+const SR=
+window.SpeechRecognition||
+window.webkitSpeechRecognition;
 
 function handleVoice(text){
 
 let low=text.toLowerCase().trim();
 
 const subj=[
-'mathematics','science','social science',
-'evs','pdp','session','extra curricular','gd'
-].find(s=>low.includes('subject '+s)||low==='select '+s);
+'mathematics',
+'science',
+'social science',
+'evs',
+'pdp',
+'session',
+'extra curricular',
+'gd'
+].find(s=>
+low.includes('subject '+s)||low==='select '+s
+);
 
 if(subj){
+
 subject.value=subj.toUpperCase();
+
 update();
-$('voiceMsg').textContent='Voice command: subject set to '+subj.toUpperCase();
+
 return;
+
 }
 
-if(low.includes('status completed')||low.includes('homework completed')){
+if(low.includes('status completed')||
+low.includes('homework completed')){
+
 status.value='completed';
+
 update();
+
 return;
+
 }
 
-if(low.includes('status partially completed')||low.includes('partially completed')){
+if(low.includes('status partially completed')||
+low.includes('partially completed')){
+
 status.value='partial';
+
 update();
+
 return;
+
 }
 
-if(low.includes('status not completed')||low.includes('homework not done')){
+if(low.includes('status not completed')||
+low.includes('homework not done')){
+
 status.value='not';
+
 update();
+
 return;
+
 }
 
-const target=$($('voiceTarget').value);
+const target=$( $('voiceTarget').value );
+
 target.value+=(target.value?'\n':'')+text;
+
 update();
+
 }
 
 $('mic').onclick=()=>{
 
 if(!SR){
+
 $('voiceMsg').textContent=
-'Speech recognition is not supported in this browser. Open this GitHub Pages site in Chrome and try again.';
+'Speech recognition is not supported in this browser.';
+
 return;
+
 }
 
 try{
 
 recognition=new SR();
+
 recognition.lang='en-IN';
 recognition.continuous=true;
 recognition.interimResults=false;
 
 recognition.onresult=e=>{
+
 for(let i=e.resultIndex;i<e.results.length;i++){
+
 if(e.results[i].isFinal){
+
 handleVoice(e.results[i][0].transcript);
+
 }
+
 }
+
 };
 
 recognition.onerror=e=>{
+
 $('voiceMsg').textContent='Microphone: '+e.error;
+
 };
 
 recognition.onend=()=>{
+
 $('mic').disabled=false;
 $('micStop').disabled=true;
+
 $('voiceMsg').textContent='Microphone stopped.';
+
 };
 
 recognition.start();
 
 $('mic').disabled=true;
 $('micStop').disabled=false;
+
 $('voiceMsg').textContent='Listening… speak now.';
 
 }catch(e){
+
 $('voiceMsg').textContent=
 'Could not start microphone. Check browser permission.';
+
 }
+
 };
 
 $('micStop').onclick=()=>{
+
 if(recognition)recognition.stop();
+
 };
+
+/* GENERATE VIDEO */
 
 async function makeVideo(){
 
-update();
-
 if(!canvas.captureStream||!window.MediaRecorder){
+
 $('msg').textContent=
-'This browser cannot record canvas video. Please use current Google Chrome.';
+'Your browser does not support video recording. Use the latest Chrome browser.';
+
 return;
+
 }
 
-const canMP4=MediaRecorder.isTypeSupported('video/mp4;codecs=avc1');
+if(bgVideo.readyState<2){
+
+$('msg').textContent=
+'Please wait until the original template has loaded.';
+
+return;
+
+}
+
+update();
+
+if(running){
+
+cancelAnimationFrame(raf);
+
+running=false;
+
+}
+
+const canMP4=
+MediaRecorder.isTypeSupported('video/mp4;codecs=avc1');
 
 const type=canMP4
 ?'video/mp4;codecs=avc1'
@@ -746,36 +1009,44 @@ const type=canMP4
 ?'video/webm;codecs=vp9'
 :'video/webm');
 
-if(running){
-cancelAnimationFrame(raf);
-running=false;
-}
-
 try{
+
 bgVideo.pause();
 bgVideo.currentTime=0;
+
 await bgVideo.play();
+
 }catch(e){
+
 $('msg').textContent=
-'Please tap Play Animation once to enable video playback, then generate again.';
+'Please tap Play Animation once and then try generating the video again.';
+
 return;
+
 }
 
 const stream=canvas.captureStream(30);
+
 const rec=new MediaRecorder(stream,{mimeType:type});
+
 const chunks=[];
 
 rec.ondataavailable=e=>{
+
 if(e.data.size)chunks.push(e.data);
+
 };
 
 rec.onstop=()=>{
 
 let blob=new Blob(chunks,{type});
+
 let url=URL.createObjectURL(blob);
+
 let a=document.createElement('a');
 
 a.href=url;
+
 a.download='Wonder-Classes-Homework.'+
 (type.includes('mp4')?'mp4':'webm');
 
@@ -783,37 +1054,47 @@ a.click();
 
 setTimeout(()=>URL.revokeObjectURL(url),10000);
 
-$('msg').textContent=type.includes('mp4')
-?'MP4 video downloaded.'
-:'Video downloaded as WebM because this browser does not provide MP4 recording. It can be converted to MP4 using a video converter.';
+$('msg').textContent=
+'Your homework video has been generated and downloaded.';
+
 };
 
 rec.start();
 
 $('msg').textContent=
-'Recording a 6-second animated homework video…';
+'Recording your homework video. Please wait...';
 
 let start=performance.now();
 
 function frame(now){
 
 let elapsed=(now-start)/1000;
+
 render(elapsed);
 
 if(elapsed<6){
+
 requestAnimationFrame(frame);
+
 }else{
+
 rec.stop();
+
 bgVideo.pause();
+
 stream.getTracks().forEach(t=>t.stop());
+
 }
+
 }
 
 requestAnimationFrame(frame);
+
 }
 
 $('export').onclick=makeVideo;
 
 </script>
+
 </body>
 </html>
