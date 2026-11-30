@@ -7,37 +7,170 @@
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
 <style>
-:root{--navy:#102d50;--teal:#0796a8;--gold:#c18a25;--ink:#173b54}
+:root{
+--navy:#102d50;
+--teal:#0796a8;
+--gold:#c18a25;
+--ink:#173b54
+}
 *{box-sizing:border-box}
-body{margin:0;background:#edf2f6;color:var(--ink);font-family:Arial,sans-serif}
-header{background:#fff;color:#173b54;padding:12px 18px;display:flex;align-items:center;gap:14px;border-bottom:3px solid #102d50;box-shadow:0 3px 12px #173b5410}
-header img{width:150px;max-width:36vw;background:#fff;border-radius:6px;padding:4px}
-header b{font-size:22px;font-weight:900;letter-spacing:1.1px;color:#8B0000}
-header small{display:block;color:#173b54;margin-top:4px}
-main{max-width:1450px;margin:18px auto;padding:0 14px;display:grid;grid-template-columns:minmax(290px,390px) minmax(0,1fr);gap:18px;align-items:start}
-.panel{background:white;border:1px solid #e0e8ee;border-radius:15px;padding:17px;box-shadow:0 8px 25px #173b5410}
-h2{font-size:18px;color:var(--navy);margin:0 0 6px}
-.hint{font-size:12px;line-height:1.45;color:#637989;margin:0 0 13px}
-label{display:block;font-size:11px;font-weight:700;letter-spacing:.35px;color:#52697a;margin:11px 0 5px}
-input,select,textarea{width:100%;border:1px solid #cbd8e1;border-radius:9px;padding:10px;background:#fbfdff;color:#173b54;font:14px Arial}
-textarea{resize:vertical;min-height:70px;line-height:1.4}
-button{border:0;border-radius:9px;padding:11px 12px;font-weight:700;cursor:pointer}
+body{
+margin:0;
+background:#edf2f6;
+color:var(--ink);
+font-family:Arial,sans-serif
+}
+header{
+background:#fff;
+color:#173b54;
+padding:12px 18px;
+display:flex;
+align-items:center;
+gap:14px;
+border-bottom:3px solid #102d50;
+box-shadow:0 3px 12px #173b5410
+}
+header img{
+width:150px;
+max-width:36vw;
+background:#fff;
+border-radius:6px;
+padding:4px
+}
+header b{
+font-size:19px;
+font-weight:900;
+letter-spacing:1.1px;
+color:#ff0000
+}
+header small{
+display:block;
+color:#173b54;
+margin-top:4px
+}
+main{
+max-width:1450px;
+margin:18px auto;
+padding:0 14px;
+display:grid;
+grid-template-columns:minmax(290px,390px) minmax(0,1fr);
+gap:18px;
+align-items:start
+}
+.panel{
+background:white;
+border:1px solid #e0e8ee;
+border-radius:15px;
+padding:17px;
+box-shadow:0 8px 25px #173b5410
+}
+h2{
+font-size:18px;
+color:var(--navy);
+margin:0 0 6px
+}
+.hint{
+font-size:12px;
+line-height:1.45;
+color:#637989;
+margin:0 0 13px
+}
+label{
+display:block;
+font-size:11px;
+font-weight:700;
+letter-spacing:.35px;
+color:#52697a;
+margin:11px 0 5px
+}
+input,select,textarea{
+width:100%;
+border:1px solid #cbd8e1;
+border-radius:9px;
+padding:10px;
+background:#fbfdff;
+color:#173b54;
+font:14px Arial
+}
+textarea{
+resize:vertical;
+min-height:70px;
+line-height:1.4
+}
+button{
+border:0;
+border-radius:9px;
+padding:11px 12px;
+font-weight:700;
+cursor:pointer
+}
 .primary{background:var(--navy);color:white}
 .teal{background:#e5f3f4;color:#087987}
 .gold{background:#f5eedf;color:#8d651b}
 .red{background:#fce9e9;color:#a51f26}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.upload{background:#f2f8fa;border:1px dashed #8ab8c0;border-radius:10px;padding:10px}
-.upload input{font-size:12px;padding:7px;background:white}
-.buttons{display:flex;gap:8px;margin-top:11px}
+.row{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:9px
+}
+.upload{
+background:#f2f8fa;
+border:1px dashed #8ab8c0;
+border-radius:10px;
+padding:10px
+}
+.upload input{
+font-size:12px;
+padding:7px;
+background:white
+}
+.buttons{
+display:flex;
+gap:8px;
+margin-top:11px
+}
 .buttons button{flex:1}
-.voicebox{background:#f5f8fb;border-radius:10px;padding:10px;margin-top:12px}
-.voicebox p{font-size:11px;color:#637989;line-height:1.4;margin:6px 0}
-#msg{font-size:12px;line-height:1.4;color:#527080;margin-top:10px}
-.previewHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.previewHead span{font-size:11px;color:#718694}
-.stage{background:#e4edf1;border-radius:12px;padding:10px;overflow:auto}
-canvas{width:min(100%,650px);height:auto;display:block;margin:auto;background:white}
+.voicebox{
+background:#f5f8fb;
+border-radius:10px;
+padding:10px;
+margin-top:12px
+}
+.voicebox p{
+font-size:11px;
+color:#637989;
+line-height:1.4;
+margin:6px 0
+}
+#msg{
+font-size:12px;
+line-height:1.4;
+color:#527080;
+margin-top:10px
+}
+.previewHead{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:10px
+}
+.previewHead span{
+font-size:11px;
+color:#718694
+}
+.stage{
+background:#e4edf1;
+border-radius:12px;
+padding:10px;
+overflow:auto
+}
+canvas{
+width:min(100%,650px);
+height:auto;
+display:block;
+margin:auto;
+background:white
+}
 @media(max-width:850px){
 main{grid-template-columns:1fr}
 canvas{width:min(100%,560px)}
@@ -48,18 +181,21 @@ canvas{width:min(100%,560px)}
 <body>
 
 <header>
-<img src="logo.png" alt="Wonder Classes Logo">
+<img src="wonder_classes_logo.png" alt="Wonder Classes">
 <div>
-<b>WONDER CLASSES</b>
-<small>HOMEWORK VIDEO STUDIO · Learning... Simplified.</small>
+<b>HOMEWORK VIDEO STUDIO</b>
+<small>Learning... Simplified. · Education · Confidence · Character</small>
 </div>
 </header>
 
 <main>
 
 <section class="panel">
+
 <h2>Homework video controls</h2>
-<p class="hint">Enter the information below. The original 1080 × 1350 Wonder Classes artwork is used as the video background.</p>
+<p class="hint">
+Enter the information below. The original 1080 × 1350 Wonder Classes artwork is used as the background.
+</p>
 
 <div class="upload">
 <label style="margin-top:0">UPLOAD STUDENT EXCEL FILE</label>
@@ -120,7 +256,11 @@ Classwork: Good</textarea>
 
 <div class="voicebox">
 <b style="font-size:13px;color:#102d50">VOICE INPUT / MIC</b>
-<p>Choose where your speech should be typed, then tap Start microphone. Speak naturally; tap Stop when finished. Voice recognition works best in Chrome with microphone permission.</p>
+
+<p>
+Choose where your speech should be typed, then tap Start microphone.
+Speak naturally; tap Stop when finished. Voice recognition works best in Chrome with microphone permission.
+</p>
 
 <label>DICTATION GOES INTO</label>
 <select id="voiceTarget">
@@ -149,6 +289,7 @@ Classwork: Good</textarea>
 <div id="msg">
 Video export uses your browser's supported recording format. If MP4 recording is unavailable, this page will download WebM, which can be converted to MP4.
 </div>
+
 </section>
 
 <section class="panel">
@@ -169,7 +310,9 @@ const canvas=$('art');
 const ctx=canvas.getContext('2d');
 
 const bgVideo=document.createElement('video');
-bgVideo.src='template.mp4';
+
+bgVideo.src='https://raw.githubusercontent.com/wonderclasses007/wonder-classes-ai-assistant/main/template.mp4';
+
 bgVideo.muted=true;
 bgVideo.loop=true;
 bgVideo.playsInline=true;
@@ -178,8 +321,13 @@ bgVideo.setAttribute('webkit-playsinline','');
 bgVideo.style.display='none';
 document.body.appendChild(bgVideo);
 
-let roster=[],running=false,raf=null,recognition=null;
-const subject=$('subject'),status=$('status');
+let roster=[];
+let running=false;
+let raf=null;
+let recognition=null;
+
+const subject=$('subject');
+const status=$('status');
 
 function dateFmt(v){
 if(!v)return '';
@@ -190,10 +338,12 @@ return `${d} ${new Date(+y,+m-1,+d).toLocaleString('en',{month:'short'}).toUpper
 function textFit(txt,x,y,maxW,size,color='#173b54',font='bold Arial'){
 ctx.save();
 ctx.font=`${size}px ${font}`;
+
 while(ctx.measureText(txt).width>maxW&&size>12){
 size--;
 ctx.font=`${size}px ${font}`;
 }
+
 ctx.fillStyle=color;
 ctx.textAlign='center';
 ctx.textBaseline='middle';
@@ -208,7 +358,8 @@ ctx.fillStyle='#164258';
 ctx.textAlign='left';
 ctx.textBaseline='top';
 
-let yy=y,lines=0;
+let yy=y;
+let lines=0;
 
 for(const para of String(txt||'').split('\n')){
 let line='';
@@ -232,6 +383,7 @@ yy+=lineH;
 lines++;
 }
 }
+
 ctx.restore();
 }
 
@@ -246,11 +398,16 @@ const name=$('student').selectedIndex>0
 ?$('student').selectedOptions[0].text:'';
 
 textFit(dateFmt($('date').value),165,455,220,21);
-textFit(name,432,455,250,21);
+
+textFit(name,432,455,250,21,'#ff0000','bold Arial');
+
 textFit($('class').value,700,455,180,21);
+
 textFit(subject.value,930,455,185,21);
 
-const mode=status.value,cx=815,cy=650;
+const mode=status.value;
+const cx=815;
+const cy=650;
 const pulse=1+0.045*Math.sin(t*5);
 
 ctx.save();
@@ -292,16 +449,19 @@ ctx.stroke();
 
 ctx.restore();
 
-const statusLabel=mode==='completed'
-?'COMPLETED'
-:mode==='partial'
-?'PARTIALLY COMPLETED'
-:'NOT COMPLETED';
+const statusLabel=
+mode==='completed'?'COMPLETED':
+mode==='partial'?'PARTIALLY COMPLETED':
+'NOT COMPLETED';
 
 textFit(
-statusLabel,815,699,190,
+statusLabel,
+815,
+699,
+190,
 mode==='partial'?16:19,
-mode==='completed'?'#176b39':mode==='partial'?'#8a6800':'#a51f26'
+mode==='completed'?'#176b39':
+mode==='partial'?'#8a6800':'#a51f26'
 );
 
 ctx.save();
@@ -311,6 +471,7 @@ ctx.font='bold 20px Arial';
 ctx.fillStyle='#087f91';
 
 ctx.fillText('TOPIC COVERED TODAY:',80,930);
+
 paragraph($('topics').value,80,957,500,24,18,4);
 
 ctx.strokeStyle='#8fc5cc';
@@ -323,11 +484,14 @@ ctx.stroke();
 ctx.font='bold 20px Arial';
 ctx.fillStyle='#087f91';
 ctx.fillText("TODAY'S TASK:",80,1080);
+
 ctx.restore();
 
 paragraph($('task').value,80,1107,500,24,18,5);
 
-const lines=$('performance').value.split('\n').filter(x=>x.trim());
+const lines=$('performance').value
+.split('\n')
+.filter(x=>x.trim());
 
 const defaults=[
 'Understanding: Excellent',
@@ -342,6 +506,7 @@ ctx.fillStyle='#164258';
 ctx.textBaseline='middle';
 
 for(let i=0;i<4;i++){
+
 let p=(lines[i]||defaults[i]).split(':');
 let left=(p.shift()||'').trim();
 let right=p.join(':').trim();
@@ -364,7 +529,9 @@ ctx.stroke();
 ctx.restore();
 }
 
-function update(){render(0)}
+function update(){
+render(0);
+}
 
 ['date','subject','status','topics','task','performance']
 .forEach(id=>$(id).addEventListener('input',update));
@@ -378,24 +545,36 @@ update();
 $('update').onclick=update;
 
 $('excel').addEventListener('change',async e=>{
+
 let f=e.target.files[0];
 if(!f)return;
 
 try{
+
 let wb=XLSX.read(await f.arrayBuffer(),{type:'array'});
+
 let rows=XLSX.utils.sheet_to_json(
-wb.Sheets[wb.SheetNames[0]],{defval:''}
+wb.Sheets[wb.SheetNames[0]],
+{defval:''}
 );
 
 if(!rows.length)throw Error('The first worksheet is empty.');
 
 let keys=Object.keys(rows[0]);
 
-let nk=keys.find(k=>['student name','name','student'].includes(k.trim().toLowerCase()));
-let ck=keys.find(k=>['class','grade','standard'].includes(k.trim().toLowerCase()));
+let nk=keys.find(k=>
+['student name','name','student']
+.includes(k.trim().toLowerCase())
+);
 
-if(!nk||!ck)
+let ck=keys.find(k=>
+['class','grade','standard']
+.includes(k.trim().toLowerCase())
+);
+
+if(!nk||!ck){
 throw Error('Excel headings must include Student Name and Class.');
+}
 
 roster=rows
 .filter(r=>String(r[nk]).trim())
@@ -427,7 +606,7 @@ update();
 
 bgVideo.addEventListener('error',()=>{
 $('msg').textContent=
-'The original template video could not be loaded. Check that template.mp4 is in the same GitHub folder as index.html.';
+'The original template video could not be loaded. Check that template.mp4 is uploaded to your GitHub repository.';
 });
 
 bgVideo.addEventListener('seeked',update);
@@ -441,6 +620,7 @@ setTimeout(update,500);
 });
 
 $('animate').onclick=()=>{
+
 if(running){
 cancelAnimationFrame(raf);
 running=false;
@@ -451,6 +631,7 @@ return;
 }
 
 bgVideo.currentTime=0;
+
 bgVideo.play().catch(()=>{
 $('msg').textContent='Tap Play Animation again and allow media playback in your browser.';
 });
@@ -469,15 +650,21 @@ raf=requestAnimationFrame(loop);
 raf=requestAnimationFrame(loop);
 };
 
-// VOICE INPUT
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 
 function handleVoice(text){
+
 let low=text.toLowerCase().trim();
 
 const subj=[
-'mathematics','science','social science','evs',
-'pdp','session','extra curricular','gd'
+'mathematics',
+'science',
+'social science',
+'evs',
+'pdp',
+'session',
+'extra curricular',
+'gd'
 ].find(s=>low.includes('subject '+s)||low==='select '+s);
 
 if(subj){
@@ -506,11 +693,13 @@ return;
 }
 
 const target=$($('voiceTarget').value);
+
 target.value+=(target.value?'\n':'')+text;
 update();
 }
 
 $('mic').onclick=()=>{
+
 if(!SR){
 $('voiceMsg').textContent=
 'Speech recognition is not supported in this browser. Open this GitHub Pages site in Chrome and try again.';
@@ -518,6 +707,7 @@ return;
 }
 
 try{
+
 recognition=new SR();
 recognition.lang='en-IN';
 recognition.continuous=true;
@@ -525,8 +715,9 @@ recognition.interimResults=false;
 
 recognition.onresult=e=>{
 for(let i=e.resultIndex;i<e.results.length;i++){
-if(e.results[i].isFinal)
+if(e.results[i].isFinal){
 handleVoice(e.results[i][0].transcript);
+}
 }
 };
 
@@ -555,7 +746,6 @@ $('micStop').onclick=()=>{
 if(recognition)recognition.stop();
 };
 
-// VIDEO GENERATION
 async function makeVideo(){
 
 update();
@@ -569,7 +759,8 @@ const type=canMP4
 :'video/webm');
 
 if(!canvas.captureStream||!window.MediaRecorder){
-$('msg').textContent='This browser cannot record canvas video. Please use current Google Chrome.';
+$('msg').textContent=
+'This browser cannot record canvas video. Please use current Google Chrome.';
 return;
 }
 
@@ -583,7 +774,8 @@ bgVideo.pause();
 bgVideo.currentTime=0;
 await bgVideo.play();
 }catch(e){
-$('msg').textContent='Please tap Play Animation once to enable video playback, then generate again.';
+$('msg').textContent=
+'Please tap Play Animation once to enable video playback, then generate again.';
 return;
 }
 
@@ -596,6 +788,7 @@ if(e.data.size)chunks.push(e.data);
 };
 
 rec.onstop=()=>{
+
 let blob=new Blob(chunks,{type});
 let url=URL.createObjectURL(blob);
 let a=document.createElement('a');
@@ -608,7 +801,8 @@ a.click();
 
 setTimeout(()=>URL.revokeObjectURL(url),10000);
 
-$('msg').textContent=type.includes('mp4')
+$('msg').textContent=
+type.includes('mp4')
 ?'MP4 video downloaded.'
 :'Video downloaded as WebM because this browser does not provide MP4 recording. It can be converted to MP4 using a video converter.';
 };
@@ -620,7 +814,9 @@ $('msg').textContent='Recording a 6-second animated homework video…';
 let start=performance.now();
 
 function frame(now){
+
 let elapsed=(now-start)/1000;
+
 render(elapsed);
 
 if(elapsed<6){
